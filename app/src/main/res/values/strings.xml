@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">Scroll Break</string>
+    <string name="accessibility_service_description">Detects when Reels are open inside Instagram and takes you back automatically. It does not read or transmit what you watch: it only inspects the screen structure (button and tab names) to tell whether you are on the Reels tab.</string>
+
+    <string name="drawer_tagline">Reclaim your attention.</string>
+    <string name="menu_open">Open menu</string>
+    <string name="section_blocks">Blocks</string>
+    <string name="section_verify">Check blocks</string>
+    <string name="section_advanced">Advanced settings</string>
+    <string name="section_log">Detection log</string>
+
+    <string name="category_reels">Reels</string>
+    <string name="category_stories">Stories</string>
+    <string name="category_feed">Feed</string>
+
+    <string name="accessibility_on">Accessibility service active</string>
+    <string name="accessibility_off">Accessibility service NOT active</string>
+    <string name="accessibility_hint">Blocks only work if you grant this app the accessibility permission.</string>
+    <string name="accessibility_open_settings">Open accessibility settings</string>
+
+    <string name="block_reels_title">Block Reels</string>
+    <string name="block_reels_desc">Takes you back to the Instagram home when you open the Reels tab.</string>
+    <string name="block_stories_title">Block Stories</string>
+    <string name="block_stories_desc">Closes the Stories viewer as soon as it opens.</string>
+    <string name="block_feed_title">Block Feed</string>
+    <string name="block_feed_desc">When you scroll the main feed too far, it takes you back to the top without refreshing.</string>
+
+    <string name="status_verified">Working</string>
+    <string name="status_unverified">Needs checking</string>
+
+    <string name="stats_title">Statistics</string>
+    <string name="stats_today">Blocks today: %1$d</string>
+    <string name="stats_total">Blocks in total: %1$d</string>
+
+    <string name="privacy_note">Privacy note: everything happens on your device. The app sends nothing over the network and does not record what you watch, only the technical names of the interface elements used to recognise the screen.</string>
+
+    <string name="dry_run_title">Simulation mode</string>
+    <string name="dry_run_subtitle">Detect without acting</string>
+    <string name="dry_run_active_title">Simulation mode is on</string>
+    <string name="dry_run_active_body">Blocks are only being recorded, not applied. Turn it off from the menu to go back to real blocking.</string>
+
+    <string name="developer_mode_on">Developer mode enabled</string>
+    <string name="developer_mode_off">Developer mode disabled</string>
+    <string name="developer_mode_countdown">%1$d taps to enable developer mode</string>
+    <string name="developer_mode_disable">Turn off developer mode</string>
+
+    <string name="health_no_instagram_title">Instagram is not installed</string>
+    <string name="health_no_instagram_body">Without the Instagram app there is nothing to block.</string>
+    <string name="health_blind_title">I cannot read the Instagram interface</string>
+    <string name="health_blind_body">The service is running but recognises no element at all: the blocks are not working. Try turning the accessibility permission off and on again.</string>
+    <string name="health_unverified_title">Blocks need checking</string>
+    <string name="health_unverified_body">I have not yet seen %1$s work on this version of Instagram (%2$s). If Instagram was updated recently, run a check from \"Check blocks\": it will tell you whether they still work, and how to fix them if not.</string>
+
+    <string name="unlock_countdown">Unlocking in %1$ds…</string>
+    <string name="unlock_confirm_title">Are you sure?</string>
+    <string name="unlock_confirm_text">Do you really want to unlock \"%1$s\"?</string>
+    <string name="unlock_action">Unlock</string>
+
+    <string name="verify_intro">If Instagram is updated it may rename its screens, and blocks can stop working without warning. This check tells you for sure, and if something is wrong it suggests how to fix it.</string>
+    <string name="verify_now">Check now</string>
+    <string name="verify_running_title">Checking: %1$s</string>
+    <string name="verify_progress">Time left: %1$ds · screens observed: %2$d</string>
+    <string name="verify_recognised_live">Recognised — you can come back here.</string>
+    <string name="verify_no_intervention">During the check the blocks do not act, so you can stay on the screen.</string>
+    <string name="verify_open_instagram">Open Instagram</string>
+    <string name="verify_stop">Stop</string>
+    <string name="verify_ok_title">%1$s: recognised</string>
+    <string name="verify_ok_body">The block works on this version of Instagram. Nothing else to do.</string>
+    <string name="verify_fail_title">%1$s: not recognised</string>
+    <string name="verify_fail_no_screens">I did not observe any Instagram screen. Check that the accessibility permission is active and try again.</string>
+    <string name="verify_fail_renamed">Instagram has probably renamed the elements of this screen. Below are the ones I saw that do not appear everywhere: select those that seem to belong to this screen and add them to the recognisers.</string>
+    <string name="verify_screens_observed">Screens observed: %1$d</string>
+    <string name="verify_candidates_title">Candidate identifiers</string>
+    <string name="verify_add_recognisers">Add to recognisers</string>
+    <string name="verify_instr_reels">Open Instagram and go to the Reels tab, then stay there a few seconds.</string>
+    <string name="verify_instr_stories">Open Instagram and open a Story, then leave it open for a few seconds.</string>
+    <string name="verify_instr_feed">Open Instagram and scroll the main feed for a few seconds.</string>
+
+    <string name="advanced_intro">Instagram often changes the internal names of its screens with updates. If a block stops working, use the check to find the new identifiers, or edit them here.</string>
+    <string name="advanced_reels_ids">Content resource-ids</string>
+    <string name="advanced_reels_labels">Tab label (exact match)</string>
+    <string name="advanced_stories_ids">Stories viewer resource-ids</string>
+    <string name="advanced_feed_list">Feed list resource-id</string>
+    <string name="advanced_comma_separated">Comma separated</string>
+    <string name="advanced_single_id">A single id: the scrollable feed list</string>
+    <string name="advanced_save">Save</string>
+    <string name="advanced_saved">Saved</string>
+    <string name="advanced_restore_defaults">Restore defaults</string>
+
+    <string name="log_intro">The latest detections, most recent first. Shows which screen was recognised and by which clue.</string>
+    <string name="log_empty">No detection recorded yet.</string>
+
+    <string name="language_title">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_english">English</string>
+    <!-- I nomi delle lingue si scrivono nella lingua stessa e NON si
+         traducono: stanno solo qui, gli altri file li ereditano. -->
+    <string name="language_french">Français</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_german">Deutsch</string>
+
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+
+    <string name="log_reason_scroll">Feed (scroll)</string>
+    <string name="log_reason_first_item">first visible post #%1$d</string>
+    <string name="log_reason_pixels">scrolled past %1$dpx</string>
+
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="unlock_delay_title">Unlock timer</string>
+    <string name="unlock_delay_pending">Changing to %1$s at %2$s</string>
+    <string name="unlock_delay_explain">Making the timer longer takes effect right away. Making it shorter takes effect after 30 minutes, so you cannot weaken the block at the very moment you are tempted.</string>
+    <string name="unlock_countdown_long">Unlocking in %1$d:%2$02d…</string>
+</resources>

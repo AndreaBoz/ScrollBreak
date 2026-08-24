@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
+
+# Credenziali di firma: non devono MAI finire in un repository
+keystore.properties
+*.jks
+*.keystore
+
+# Artefatti compilati
+*.apk

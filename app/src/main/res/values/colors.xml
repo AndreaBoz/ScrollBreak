@@ -1,0 +1,5 @@
+<resources>
+    <!-- Sfondo disegnato dal sistema prima che Compose entri in scena.
+         Senza questo, all'avvio in tema scuro si vede un lampo bianco. -->
+    <color name="window_background">#FBFCFC</color>
+</resources>

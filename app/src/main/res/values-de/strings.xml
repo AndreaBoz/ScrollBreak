@@ -1,0 +1,108 @@
+<resources>
+    <string name="accessibility_service_description">Erkennt, wenn in Instagram Reels geöffnet sind, und bringt dich automatisch zurück. Die App liest oder überträgt nicht, was du ansiehst: Sie wertet nur den Aufbau des Bildschirms aus (Namen von Schaltflächen und Tabs), um zu erkennen, ob du im Reels-Tab bist.</string>
+
+    <string name="drawer_tagline">Hol dir deine Aufmerksamkeit zurück.</string>
+    <string name="menu_open">Menü öffnen</string>
+    <string name="section_blocks">Sperren</string>
+    <string name="section_verify">Sperren prüfen</string>
+    <string name="section_advanced">Erweiterte Einstellungen</string>
+    <string name="section_log">Erkennungsprotokoll</string>
+
+    <string name="category_reels">Reels</string>
+    <string name="category_stories">Storys</string>
+    <string name="category_feed">Feed</string>
+
+    <string name="accessibility_on">Bedienungshilfe aktiv</string>
+    <string name="accessibility_off">Bedienungshilfe NICHT aktiv</string>
+    <string name="accessibility_hint">Die Sperren funktionieren nur, wenn du dieser App die Berechtigung für Bedienungshilfen erteilst.</string>
+    <string name="accessibility_open_settings">Einstellungen für Bedienungshilfen öffnen</string>
+
+    <string name="block_reels_title">Reels sperren</string>
+    <string name="block_reels_desc">Bringt dich zur Instagram-Startseite zurück, wenn du den Reels-Tab öffnest.</string>
+    <string name="block_stories_title">Storys sperren</string>
+    <string name="block_stories_desc">Schließt die Story-Ansicht, sobald sie sich öffnet.</string>
+    <string name="block_feed_title">Feed sperren</string>
+    <string name="block_feed_desc">Wenn du im Hauptfeed zu weit scrollst, geht es ohne Aktualisierung zurück nach oben.</string>
+
+    <string name="status_verified">Funktioniert</string>
+    <string name="status_unverified">Zu prüfen</string>
+
+    <string name="stats_title">Statistik</string>
+    <string name="stats_today">Sperren heute: %1$d</string>
+    <string name="stats_total">Sperren insgesamt: %1$d</string>
+
+    <string name="privacy_note">Hinweis zum Datenschutz: Alles geschieht auf deinem Gerät. Die App sendet nichts über das Netzwerk und zeichnet nicht auf, was du ansiehst, sondern nur die technischen Namen der Oberflächenelemente, mit denen der Bildschirm erkannt wird.</string>
+
+    <string name="dry_run_title">Simulationsmodus</string>
+    <string name="dry_run_subtitle">Erkennen, ohne einzugreifen</string>
+    <string name="dry_run_active_title">Simulationsmodus aktiv</string>
+    <string name="dry_run_active_body">Sperren werden nur protokolliert, nicht angewendet. Schalte ihn im Menü aus, um wieder wirklich zu sperren.</string>
+
+    <string name="developer_mode_on">Entwicklermodus aktiviert</string>
+    <string name="developer_mode_off">Entwicklermodus deaktiviert</string>
+    <string name="developer_mode_countdown">Noch %1$d Tippen bis zum Entwicklermodus</string>
+    <string name="developer_mode_disable">Entwicklermodus ausschalten</string>
+
+    <string name="health_no_instagram_title">Instagram ist nicht installiert</string>
+    <string name="health_no_instagram_body">Ohne die Instagram-App gibt es nichts zu sperren.</string>
+    <string name="health_blind_title">Ich kann die Instagram-Oberfläche nicht lesen</string>
+    <string name="health_blind_body">Der Dienst läuft, erkennt aber kein einziges Element: Die Sperren funktionieren nicht. Schalte die Berechtigung für Bedienungshilfen aus und wieder ein.</string>
+    <string name="health_unverified_title">Sperren zu prüfen</string>
+    <string name="health_unverified_body">Ich habe %1$s auf dieser Instagram-Version (%2$s) noch nicht funktionieren sehen. Falls Instagram kürzlich aktualisiert wurde, starte eine Prüfung über \"Sperren prüfen\": Sie sagt dir, ob sie noch funktionieren, und wenn nicht, wie du sie reparierst.</string>
+
+    <string name="unlock_countdown">Entsperren in %1$d s…</string>
+    <string name="unlock_confirm_title">Bist du sicher?</string>
+    <string name="unlock_confirm_text">Möchtest du \"%1$s\" wirklich entsperren?</string>
+    <string name="unlock_action">Entsperren</string>
+
+    <string name="verify_intro">Wird Instagram aktualisiert, kann es seine Bildschirme umbenennen, und Sperren können ohne Vorwarnung aufhören zu funktionieren. Diese Prüfung sagt es dir mit Sicherheit und schlägt bei Problemen vor, wie du sie behebst.</string>
+    <string name="verify_now">Jetzt prüfen</string>
+    <string name="verify_running_title">Prüfung läuft: %1$s</string>
+    <string name="verify_progress">Verbleibende Zeit: %1$d s · beobachtete Bildschirme: %2$d</string>
+    <string name="verify_recognised_live">Erkannt — du kannst hierher zurückkehren.</string>
+    <string name="verify_no_intervention">Während der Prüfung greifen die Sperren nicht ein, du kannst also auf dem Bildschirm bleiben.</string>
+    <string name="verify_open_instagram">Instagram öffnen</string>
+    <string name="verify_stop">Abbrechen</string>
+    <string name="verify_ok_title">%1$s: erkannt</string>
+    <string name="verify_ok_body">Die Sperre funktioniert auf dieser Instagram-Version. Sonst ist nichts zu tun.</string>
+    <string name="verify_fail_title">%1$s: nicht erkannt</string>
+    <string name="verify_fail_no_screens">Ich habe keinen Instagram-Bildschirm beobachtet. Prüfe, ob die Berechtigung für Bedienungshilfen aktiv ist, und versuche es erneut.</string>
+    <string name="verify_fail_renamed">Instagram hat die Elemente dieses Bildschirms wahrscheinlich umbenannt. Unten stehen die, die ich gesehen habe und die nicht überall vorkommen: Wähle die aus, die zu diesem Bildschirm zu gehören scheinen, und füge sie den Erkennungsmerkmalen hinzu.</string>
+    <string name="verify_screens_observed">Beobachtete Bildschirme: %1$d</string>
+    <string name="verify_candidates_title">Mögliche Kennungen</string>
+    <string name="verify_add_recognisers">Zu den Erkennungsmerkmalen hinzufügen</string>
+    <string name="verify_instr_reels">Öffne Instagram, geh zum Reels-Tab und bleib dort ein paar Sekunden.</string>
+    <string name="verify_instr_stories">Öffne Instagram, öffne eine Story und lass sie ein paar Sekunden offen.</string>
+    <string name="verify_instr_feed">Öffne Instagram und scrolle ein paar Sekunden durch den Hauptfeed.</string>
+
+    <string name="advanced_intro">Instagram ändert die internen Namen seiner Bildschirme häufig mit Updates. Wenn eine Sperre nicht mehr funktioniert, finde die neuen Kennungen über die Prüfung — oder bearbeite sie hier.</string>
+    <string name="advanced_reels_ids">Resource-IDs des Inhalts</string>
+    <string name="advanced_reels_labels">Tab-Bezeichnung (exakte Übereinstimmung)</string>
+    <string name="advanced_stories_ids">Resource-IDs der Story-Ansicht</string>
+    <string name="advanced_feed_list">Resource-ID der Feed-Liste</string>
+    <string name="advanced_comma_separated">Durch Komma getrennt</string>
+    <string name="advanced_single_id">Eine einzige ID: die scrollbare Feed-Liste</string>
+    <string name="advanced_save">Speichern</string>
+    <string name="advanced_saved">Gespeichert</string>
+    <string name="advanced_restore_defaults">Standardwerte wiederherstellen</string>
+
+    <string name="log_intro">Die letzten Erkennungen, neueste zuerst. Zeigt, welcher Bildschirm erkannt wurde und anhand welches Hinweises.</string>
+    <string name="log_empty">Bisher keine Erkennung aufgezeichnet.</string>
+
+    <string name="language_title">Sprache</string>
+    <string name="language_system">System</string>
+
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+
+    <string name="log_reason_scroll">Feed (Scrollen)</string>
+    <string name="log_reason_first_item">erster sichtbarer Beitrag Nr. %1$d</string>
+    <string name="log_reason_pixels">mehr als %1$d px gescrollt</string>
+
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d Min.</string>
+    <string name="unlock_delay_title">Entsperr-Timer</string>
+    <string name="unlock_delay_pending">Wird um %2$s zu %1$s</string>
+    <string name="unlock_delay_explain">Den Timer zu verlängern wirkt sofort. Ihn zu verkürzen wirkt erst nach 30 Minuten, damit du die Sperre nicht genau im Moment der Versuchung schwächen kannst.</string>
+    <string name="unlock_countdown_long">Entsperren in %1$d:%2$02d…</string>
+</resources>

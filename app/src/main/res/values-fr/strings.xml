@@ -1,0 +1,108 @@
+<resources>
+    <string name="accessibility_service_description">Détecte quand les Reels sont ouverts dans Instagram et vous ramène en arrière automatiquement. L\'application ne lit ni ne transmet ce que vous regardez : elle analyse uniquement la structure de l\'écran (noms des boutons et des onglets) pour savoir si vous êtes sur l\'onglet Reels.</string>
+
+    <string name="drawer_tagline">Reprenez le contrôle de votre attention.</string>
+    <string name="menu_open">Ouvrir le menu</string>
+    <string name="section_blocks">Blocages</string>
+    <string name="section_verify">Vérifier les blocages</string>
+    <string name="section_advanced">Paramètres avancés</string>
+    <string name="section_log">Journal des détections</string>
+
+    <string name="category_reels">Reels</string>
+    <string name="category_stories">Stories</string>
+    <string name="category_feed">Fil</string>
+
+    <string name="accessibility_on">Service d\'accessibilité actif</string>
+    <string name="accessibility_off">Service d\'accessibilité INACTIF</string>
+    <string name="accessibility_hint">Les blocages ne fonctionnent que si vous accordez l\'autorisation d\'accessibilité à cette application.</string>
+    <string name="accessibility_open_settings">Ouvrir les paramètres d\'accessibilité</string>
+
+    <string name="block_reels_title">Bloquer les Reels</string>
+    <string name="block_reels_desc">Vous ramène à l\'accueil d\'Instagram quand vous ouvrez l\'onglet Reels.</string>
+    <string name="block_stories_title">Bloquer les Stories</string>
+    <string name="block_stories_desc">Ferme la visionneuse de Stories dès qu\'elle s\'ouvre.</string>
+    <string name="block_feed_title">Bloquer le fil</string>
+    <string name="block_feed_desc">Quand vous faites défiler le fil principal trop loin, vous êtes ramené en haut sans actualisation.</string>
+
+    <string name="status_verified">Fonctionne</string>
+    <string name="status_unverified">À vérifier</string>
+
+    <string name="stats_title">Statistiques</string>
+    <string name="stats_today">Blocages aujourd\'hui : %1$d</string>
+    <string name="stats_total">Blocages au total : %1$d</string>
+
+    <string name="privacy_note">Note sur la confidentialité : tout se passe sur votre appareil. L\'application n\'envoie rien sur le réseau et n\'enregistre pas ce que vous regardez, seulement les noms techniques des éléments d\'interface servant à reconnaître l\'écran.</string>
+
+    <string name="dry_run_title">Mode simulation</string>
+    <string name="dry_run_subtitle">Détecter sans agir</string>
+    <string name="dry_run_active_title">Mode simulation activé</string>
+    <string name="dry_run_active_body">Les blocages sont seulement enregistrés, pas appliqués. Désactivez-le depuis le menu pour revenir au blocage réel.</string>
+
+    <string name="developer_mode_on">Mode développeur activé</string>
+    <string name="developer_mode_off">Mode développeur désactivé</string>
+    <string name="developer_mode_countdown">Encore %1$d appuis pour le mode développeur</string>
+    <string name="developer_mode_disable">Désactiver le mode développeur</string>
+
+    <string name="health_no_instagram_title">Instagram n\'est pas installé</string>
+    <string name="health_no_instagram_body">Sans l\'application Instagram, il n\'y a rien à bloquer.</string>
+    <string name="health_blind_title">Impossible de lire l\'interface d\'Instagram</string>
+    <string name="health_blind_body">Le service est actif mais ne reconnaît aucun élément : les blocages ne fonctionnent pas. Essayez de désactiver puis de réactiver l\'autorisation d\'accessibilité.</string>
+    <string name="health_unverified_title">Blocages à vérifier</string>
+    <string name="health_unverified_body">Je n\'ai pas encore vu %1$s fonctionner sur cette version d\'Instagram (%2$s). Si Instagram a été mis à jour récemment, lancez une vérification depuis \"Vérifier les blocages\" : elle vous dira s\'ils fonctionnent encore et, sinon, comment les réparer.</string>
+
+    <string name="unlock_countdown">Déblocage dans %1$d s…</string>
+    <string name="unlock_confirm_title">Êtes-vous sûr ?</string>
+    <string name="unlock_confirm_text">Voulez-vous vraiment débloquer \"%1$s\" ?</string>
+    <string name="unlock_action">Débloquer</string>
+
+    <string name="verify_intro">Si Instagram est mis à jour, il peut renommer ses écrans et les blocages peuvent cesser de fonctionner sans prévenir. Cette vérification vous le dit avec certitude et, en cas de problème, vous propose comment le résoudre.</string>
+    <string name="verify_now">Vérifier maintenant</string>
+    <string name="verify_running_title">Vérification en cours : %1$s</string>
+    <string name="verify_progress">Temps restant : %1$d s · écrans observés : %2$d</string>
+    <string name="verify_recognised_live">Reconnu — vous pouvez revenir ici.</string>
+    <string name="verify_no_intervention">Pendant la vérification, les blocages n\'agissent pas : vous pouvez rester sur l\'écran.</string>
+    <string name="verify_open_instagram">Ouvrir Instagram</string>
+    <string name="verify_stop">Arrêter</string>
+    <string name="verify_ok_title">%1$s : reconnu</string>
+    <string name="verify_ok_body">Le blocage fonctionne sur cette version d\'Instagram. Rien d\'autre à faire.</string>
+    <string name="verify_fail_title">%1$s : non reconnu</string>
+    <string name="verify_fail_no_screens">Je n\'ai observé aucun écran d\'Instagram. Vérifiez que l\'autorisation d\'accessibilité est active et réessayez.</string>
+    <string name="verify_fail_renamed">Instagram a probablement renommé les éléments de cet écran. Voici ceux que j\'ai vus et qui n\'apparaissent pas partout : sélectionnez ceux qui semblent appartenir à cet écran et ajoutez-les aux identifiants de reconnaissance.</string>
+    <string name="verify_screens_observed">Écrans observés : %1$d</string>
+    <string name="verify_candidates_title">Identifiants candidats</string>
+    <string name="verify_add_recognisers">Ajouter aux identifiants</string>
+    <string name="verify_instr_reels">Ouvrez Instagram et allez sur l\'onglet Reels, puis restez-y quelques secondes.</string>
+    <string name="verify_instr_stories">Ouvrez Instagram et ouvrez une Story, puis laissez-la ouverte quelques secondes.</string>
+    <string name="verify_instr_feed">Ouvrez Instagram et faites défiler le fil principal pendant quelques secondes.</string>
+
+    <string name="advanced_intro">Instagram change souvent les noms internes de ses écrans lors des mises à jour. Si un blocage cesse de fonctionner, utilisez la vérification pour trouver les nouveaux identifiants, ou modifiez-les ici.</string>
+    <string name="advanced_reels_ids">Resource-id du contenu</string>
+    <string name="advanced_reels_labels">Libellé de l\'onglet (correspondance exacte)</string>
+    <string name="advanced_stories_ids">Resource-id de la visionneuse de Stories</string>
+    <string name="advanced_feed_list">Resource-id de la liste du fil</string>
+    <string name="advanced_comma_separated">Séparés par des virgules</string>
+    <string name="advanced_single_id">Un seul id : la liste défilante du fil</string>
+    <string name="advanced_save">Enregistrer</string>
+    <string name="advanced_saved">Enregistré</string>
+    <string name="advanced_restore_defaults">Rétablir les valeurs par défaut</string>
+
+    <string name="log_intro">Les dernières détections, de la plus récente à la plus ancienne. Indique quel écran a été reconnu et grâce à quel indice.</string>
+    <string name="log_empty">Aucune détection enregistrée pour le moment.</string>
+
+    <string name="language_title">Langue</string>
+    <string name="language_system">Système</string>
+
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+
+    <string name="log_reason_scroll">Fil (défilement)</string>
+    <string name="log_reason_first_item">premier post visible n° %1$d</string>
+    <string name="log_reason_pixels">descendu au-delà de %1$d px</string>
+
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="unlock_delay_title">Minuteur de déblocage</string>
+    <string name="unlock_delay_pending">Passe à %1$s à %2$s</string>
+    <string name="unlock_delay_explain">Allonger le minuteur prend effet immédiatement. Le raccourcir prend effet au bout de 30 minutes, pour que vous ne puissiez pas affaiblir le blocage au moment précis où vous êtes tenté.</string>
+    <string name="unlock_countdown_long">Déblocage dans %1$d:%2$02d…</string>
+</resources>

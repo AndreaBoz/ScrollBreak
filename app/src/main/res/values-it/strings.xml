@@ -1,0 +1,108 @@
+<resources>
+    <string name="accessibility_service_description">Rileva quando sono aperti i Reel dentro Instagram e ti riporta indietro automaticamente. Non legge né trasmette il contenuto che guardi: analizza solo la struttura della schermata (nomi dei pulsanti/tab) per capire se sei sulla scheda Reel.</string>
+
+    <string name="drawer_tagline">Riprenditi la tua attenzione.</string>
+    <string name="menu_open">Apri il menu</string>
+    <string name="section_blocks">Blocchi</string>
+    <string name="section_verify">Verifica blocchi</string>
+    <string name="section_advanced">Impostazioni avanzate</string>
+    <string name="section_log">Registro rilevamenti</string>
+
+    <string name="category_reels">Reel</string>
+    <string name="category_stories">Storie</string>
+    <string name="category_feed">Feed</string>
+
+    <string name="accessibility_on">Servizio di accessibilità attivo</string>
+    <string name="accessibility_off">Servizio di accessibilità NON attivo</string>
+    <string name="accessibility_hint">I blocchi funzionano solo se concedi il permesso di accessibilità a quest\'app.</string>
+    <string name="accessibility_open_settings">Apri impostazioni di accessibilità</string>
+
+    <string name="block_reels_title">Blocca Reel</string>
+    <string name="block_reels_desc">Ti riporta alla Home di Instagram quando apri la scheda Reel.</string>
+    <string name="block_stories_title">Blocca Storie</string>
+    <string name="block_stories_desc">Chiude il visualizzatore delle Storie appena si apre.</string>
+    <string name="block_feed_title">Blocca Feed</string>
+    <string name="block_feed_desc">Quando scorri troppo il feed principale, ti riporta in cima senza aggiornare.</string>
+
+    <string name="status_verified">Funzionante</string>
+    <string name="status_unverified">Da verificare</string>
+
+    <string name="stats_title">Statistiche</string>
+    <string name="stats_today">Blocchi oggi: %1$d</string>
+    <string name="stats_total">Blocchi in totale: %1$d</string>
+
+    <string name="privacy_note">Nota sulla privacy: tutto avviene sul dispositivo. L\'app non invia nulla in rete e non registra il contenuto che guardi, solo i nomi tecnici degli elementi dell\'interfaccia usati per riconoscere la schermata.</string>
+
+    <string name="dry_run_title">Modalità simulazione</string>
+    <string name="dry_run_subtitle">Rileva senza intervenire</string>
+    <string name="dry_run_active_title">Modalità simulazione attiva</string>
+    <string name="dry_run_active_body">I blocchi vengono solo registrati, non applicati. Disattivala dal menu per tornare al blocco reale.</string>
+
+    <string name="developer_mode_on">Modalità sviluppatore attivata</string>
+    <string name="developer_mode_off">Modalità sviluppatore disattivata</string>
+    <string name="developer_mode_countdown">Ancora %1$d tocchi per la modalità sviluppatore</string>
+    <string name="developer_mode_disable">Disattiva modalità sviluppatore</string>
+
+    <string name="health_no_instagram_title">Instagram non è installato</string>
+    <string name="health_no_instagram_body">Senza l\'app di Instagram non c\'è nulla da bloccare.</string>
+    <string name="health_blind_title">Non riesco a leggere l\'interfaccia di Instagram</string>
+    <string name="health_blind_body">Il servizio è attivo ma non riconosce nessun elemento: i blocchi non stanno funzionando. Prova a disattivare e riattivare il permesso di accessibilità.</string>
+    <string name="health_unverified_title">Blocchi da verificare</string>
+    <string name="health_unverified_body">Non ho ancora visto funzionare %1$s su questa versione di Instagram (%2$s). Se Instagram è stato aggiornato di recente, lancia una verifica da \"Verifica blocchi\": ti dirà se funzionano ancora e, in caso contrario, come sistemarli.</string>
+
+    <string name="unlock_countdown">Sblocco tra %1$ds…</string>
+    <string name="unlock_confirm_title">Sei sicuro?</string>
+    <string name="unlock_confirm_text">Vuoi davvero sbloccare \"%1$s\"?</string>
+    <string name="unlock_action">Sblocca</string>
+
+    <string name="verify_intro">Se Instagram viene aggiornato può rinominare le sue schermate e i blocchi possono smettere di funzionare senza preavviso. Questa verifica te lo dice con certezza, e se qualcosa non va ti propone come sistemarlo.</string>
+    <string name="verify_now">Verifica ora</string>
+    <string name="verify_running_title">Verifica in corso: %1$s</string>
+    <string name="verify_progress">Tempo rimasto: %1$ds · schermate osservate: %2$d</string>
+    <string name="verify_recognised_live">Riconosciuto — puoi tornare qui.</string>
+    <string name="verify_no_intervention">Durante la verifica i blocchi non intervengono, così puoi restare sulla schermata.</string>
+    <string name="verify_open_instagram">Apri Instagram</string>
+    <string name="verify_stop">Interrompi</string>
+    <string name="verify_ok_title">%1$s: riconosciuto</string>
+    <string name="verify_ok_body">Il blocco funziona su questa versione di Instagram. Non serve fare altro.</string>
+    <string name="verify_fail_title">%1$s: non riconosciuto</string>
+    <string name="verify_fail_no_screens">Non ho osservato nessuna schermata di Instagram. Controlla che il permesso di accessibilità sia attivo e riprova.</string>
+    <string name="verify_fail_renamed">Instagram ha probabilmente rinominato gli elementi di questa schermata. Qui sotto ci sono quelli che ho visto e che non compaiono ovunque: seleziona quelli che sembrano appartenere a questa schermata e aggiungili ai riconoscitori.</string>
+    <string name="verify_screens_observed">Schermate osservate: %1$d</string>
+    <string name="verify_candidates_title">Identificatori candidati</string>
+    <string name="verify_add_recognisers">Aggiungi ai riconoscitori</string>
+    <string name="verify_instr_reels">Apri Instagram e vai sulla scheda Reel, poi restaci qualche secondo.</string>
+    <string name="verify_instr_stories">Apri Instagram e apri una Storia, poi lasciala aperta qualche secondo.</string>
+    <string name="verify_instr_feed">Apri Instagram e scorri il feed principale per qualche secondo.</string>
+
+    <string name="advanced_intro">Instagram cambia spesso i nomi interni delle schermate con gli aggiornamenti. Se un blocco smette di funzionare, usa la verifica per trovare i nuovi identificatori, oppure modificali qui.</string>
+    <string name="advanced_reels_ids">Resource-id contenuto</string>
+    <string name="advanced_reels_labels">Etichetta del tab (confronto esatto)</string>
+    <string name="advanced_stories_ids">Resource-id visualizzatore Storie</string>
+    <string name="advanced_feed_list">Resource-id lista del feed</string>
+    <string name="advanced_comma_separated">Separati da virgola</string>
+    <string name="advanced_single_id">Un solo id: la lista scorrevole del feed</string>
+    <string name="advanced_save">Salva</string>
+    <string name="advanced_saved">Salvato</string>
+    <string name="advanced_restore_defaults">Ripristina default</string>
+
+    <string name="log_intro">Gli ultimi rilevamenti, dal più recente. Mostra quale schermata è stata riconosciuta e grazie a quale indizio.</string>
+    <string name="log_empty">Nessun rilevamento registrato finora.</string>
+
+    <string name="language_title">Lingua</string>
+    <string name="language_system">Sistema</string>
+
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+
+    <string name="log_reason_scroll">Feed (scroll)</string>
+    <string name="log_reason_first_item">primo post visibile #%1$d</string>
+    <string name="log_reason_pixels">sceso oltre %1$dpx</string>
+
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="unlock_delay_title">Timer di sblocco</string>
+    <string name="unlock_delay_pending">Diventa %1$s alle %2$s</string>
+    <string name="unlock_delay_explain">Allungare il timer ha effetto subito. Accorciarlo ha effetto dopo 30 minuti, così non puoi indebolire il blocco proprio nel momento della tentazione.</string>
+    <string name="unlock_countdown_long">Sblocco tra %1$d:%2$02d…</string>
+</resources>

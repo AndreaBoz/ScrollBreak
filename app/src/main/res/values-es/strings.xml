@@ -1,0 +1,108 @@
+<resources>
+    <string name="accessibility_service_description">Detecta cuándo están abiertos los Reels dentro de Instagram y te devuelve atrás automáticamente. No lee ni transmite lo que ves: solo analiza la estructura de la pantalla (nombres de botones y pestañas) para saber si estás en la pestaña Reels.</string>
+
+    <string name="drawer_tagline">Recupera tu atención.</string>
+    <string name="menu_open">Abrir el menú</string>
+    <string name="section_blocks">Bloqueos</string>
+    <string name="section_verify">Comprobar bloqueos</string>
+    <string name="section_advanced">Ajustes avanzados</string>
+    <string name="section_log">Registro de detecciones</string>
+
+    <string name="category_reels">Reels</string>
+    <string name="category_stories">Historias</string>
+    <string name="category_feed">Feed</string>
+
+    <string name="accessibility_on">Servicio de accesibilidad activo</string>
+    <string name="accessibility_off">Servicio de accesibilidad NO activo</string>
+    <string name="accessibility_hint">Los bloqueos solo funcionan si concedes a esta aplicación el permiso de accesibilidad.</string>
+    <string name="accessibility_open_settings">Abrir ajustes de accesibilidad</string>
+
+    <string name="block_reels_title">Bloquear Reels</string>
+    <string name="block_reels_desc">Te devuelve al inicio de Instagram cuando abres la pestaña Reels.</string>
+    <string name="block_stories_title">Bloquear Historias</string>
+    <string name="block_stories_desc">Cierra el visor de Historias en cuanto se abre.</string>
+    <string name="block_feed_title">Bloquear el feed</string>
+    <string name="block_feed_desc">Cuando bajas demasiado por el feed principal, te devuelve arriba sin actualizar.</string>
+
+    <string name="status_verified">Funciona</string>
+    <string name="status_unverified">Por comprobar</string>
+
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_today">Bloqueos hoy: %1$d</string>
+    <string name="stats_total">Bloqueos en total: %1$d</string>
+
+    <string name="privacy_note">Nota sobre privacidad: todo ocurre en tu dispositivo. La aplicación no envía nada por la red ni registra lo que ves, solo los nombres técnicos de los elementos de la interfaz usados para reconocer la pantalla.</string>
+
+    <string name="dry_run_title">Modo simulación</string>
+    <string name="dry_run_subtitle">Detectar sin actuar</string>
+    <string name="dry_run_active_title">Modo simulación activado</string>
+    <string name="dry_run_active_body">Los bloqueos solo se registran, no se aplican. Desactívalo desde el menú para volver al bloqueo real.</string>
+
+    <string name="developer_mode_on">Modo desarrollador activado</string>
+    <string name="developer_mode_off">Modo desarrollador desactivado</string>
+    <string name="developer_mode_countdown">%1$d toques más para el modo desarrollador</string>
+    <string name="developer_mode_disable">Desactivar el modo desarrollador</string>
+
+    <string name="health_no_instagram_title">Instagram no está instalado</string>
+    <string name="health_no_instagram_body">Sin la aplicación de Instagram no hay nada que bloquear.</string>
+    <string name="health_blind_title">No consigo leer la interfaz de Instagram</string>
+    <string name="health_blind_body">El servicio está activo pero no reconoce ningún elemento: los bloqueos no están funcionando. Prueba a desactivar y volver a activar el permiso de accesibilidad.</string>
+    <string name="health_unverified_title">Bloqueos por comprobar</string>
+    <string name="health_unverified_body">Todavía no he visto funcionar %1$s en esta versión de Instagram (%2$s). Si Instagram se ha actualizado hace poco, lanza una comprobación desde \"Comprobar bloqueos\": te dirá si siguen funcionando y, si no, cómo arreglarlos.</string>
+
+    <string name="unlock_countdown">Desbloqueo en %1$d s…</string>
+    <string name="unlock_confirm_title">¿Seguro?</string>
+    <string name="unlock_confirm_text">¿Seguro que quieres desbloquear \"%1$s\"?</string>
+    <string name="unlock_action">Desbloquear</string>
+
+    <string name="verify_intro">Si Instagram se actualiza puede renombrar sus pantallas y los bloqueos pueden dejar de funcionar sin avisar. Esta comprobación te lo dice con certeza y, si algo falla, te propone cómo arreglarlo.</string>
+    <string name="verify_now">Comprobar ahora</string>
+    <string name="verify_running_title">Comprobación en curso: %1$s</string>
+    <string name="verify_progress">Tiempo restante: %1$d s · pantallas observadas: %2$d</string>
+    <string name="verify_recognised_live">Reconocido: ya puedes volver aquí.</string>
+    <string name="verify_no_intervention">Durante la comprobación los bloqueos no actúan, así puedes quedarte en la pantalla.</string>
+    <string name="verify_open_instagram">Abrir Instagram</string>
+    <string name="verify_stop">Detener</string>
+    <string name="verify_ok_title">%1$s: reconocido</string>
+    <string name="verify_ok_body">El bloqueo funciona en esta versión de Instagram. No hace falta nada más.</string>
+    <string name="verify_fail_title">%1$s: no reconocido</string>
+    <string name="verify_fail_no_screens">No he observado ninguna pantalla de Instagram. Comprueba que el permiso de accesibilidad esté activo e inténtalo de nuevo.</string>
+    <string name="verify_fail_renamed">Instagram probablemente ha renombrado los elementos de esta pantalla. Abajo están los que he visto y que no aparecen en todas partes: selecciona los que parezcan pertenecer a esta pantalla y añádelos a los identificadores.</string>
+    <string name="verify_screens_observed">Pantallas observadas: %1$d</string>
+    <string name="verify_candidates_title">Identificadores candidatos</string>
+    <string name="verify_add_recognisers">Añadir a los identificadores</string>
+    <string name="verify_instr_reels">Abre Instagram y ve a la pestaña Reels, y quédate ahí unos segundos.</string>
+    <string name="verify_instr_stories">Abre Instagram y abre una Historia, y déjala abierta unos segundos.</string>
+    <string name="verify_instr_feed">Abre Instagram y desplázate por el feed principal durante unos segundos.</string>
+
+    <string name="advanced_intro">Instagram cambia a menudo los nombres internos de sus pantallas con las actualizaciones. Si un bloqueo deja de funcionar, usa la comprobación para encontrar los nuevos identificadores, o edítalos aquí.</string>
+    <string name="advanced_reels_ids">Resource-id del contenido</string>
+    <string name="advanced_reels_labels">Etiqueta de la pestaña (coincidencia exacta)</string>
+    <string name="advanced_stories_ids">Resource-id del visor de Historias</string>
+    <string name="advanced_feed_list">Resource-id de la lista del feed</string>
+    <string name="advanced_comma_separated">Separados por comas</string>
+    <string name="advanced_single_id">Un solo id: la lista desplazable del feed</string>
+    <string name="advanced_save">Guardar</string>
+    <string name="advanced_saved">Guardado</string>
+    <string name="advanced_restore_defaults">Restaurar valores predeterminados</string>
+
+    <string name="log_intro">Las últimas detecciones, de la más reciente a la más antigua. Muestra qué pantalla se reconoció y gracias a qué indicio.</string>
+    <string name="log_empty">Todavía no hay ninguna detección registrada.</string>
+
+    <string name="language_title">Idioma</string>
+    <string name="language_system">Sistema</string>
+
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+
+    <string name="log_reason_scroll">Feed (desplazamiento)</string>
+    <string name="log_reason_first_item">primera publicación visible n.º %1$d</string>
+    <string name="log_reason_pixels">bajado más de %1$d px</string>
+
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="unlock_delay_title">Temporizador de desbloqueo</string>
+    <string name="unlock_delay_pending">Pasa a %1$s a las %2$s</string>
+    <string name="unlock_delay_explain">Alargar el temporizador surte efecto de inmediato. Acortarlo surte efecto al cabo de 30 minutos, para que no puedas debilitar el bloqueo justo en el momento de la tentación.</string>
+    <string name="unlock_countdown_long">Desbloqueo en %1$d:%2$02d…</string>
+</resources>
