@@ -94,8 +94,8 @@
     <string name="language_system">System</string>
     <string name="language_italian">Italiano</string>
     <string name="language_english">English</string>
-    <!-- I nomi delle lingue si scrivono nella lingua stessa e NON si
-         traducono: stanno solo qui, gli altri file li ereditano. -->
+    <!-- Language names are written in the language itself and are NOT
+         translated: they live here only, other files inherit them. -->
     <string name="language_french">Français</string>
     <string name="language_spanish">Español</string>
     <string name="language_german">Deutsch</string>

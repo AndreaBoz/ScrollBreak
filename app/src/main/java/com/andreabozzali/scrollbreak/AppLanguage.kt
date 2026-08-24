@@ -6,17 +6,17 @@ import androidx.annotation.StringRes
 import java.util.Locale
 
 /**
- * Lingue selezionabili dentro l'app.
+ * The languages selectable inside the app.
  *
- * PER AGGIUNGERE UNA LINGUA servono tre passi, nessun altro:
- *  1. creare `res/values-<tag>/strings.xml` con le traduzioni;
- *  2. aggiungere qui una voce all'enum (l'etichetta va scritta nella lingua
- *     stessa, e va lasciata identica in tutti i file di traduzione: i nomi
- *     delle lingue non si traducono);
- *  3. aggiungere il tag in `res/xml/locales_config.xml`, così la lingua
- *     compare anche nel selettore di sistema di Android.
+ * TO ADD A LANGUAGE takes three steps and nothing else:
+ *  1. create `res/values-<tag>/strings.xml` with the translations;
+ *  2. add an entry to this enum (write the label in the language itself, and
+ *     keep it identical across every translation file: language names are
+ *     not translated);
+ *  3. add the tag to `res/xml/locales_config.xml`, so the language also
+ *     shows up in Android's own per-app language picker.
  *
- * Il resto — selettore nel menu, salvataggio, applicazione — funziona da sé.
+ * Everything else — the menu picker, saving, applying — follows on its own.
  */
 enum class AppLanguage(val tag: String, @StringRes val labelRes: Int) {
     SYSTEM("system", R.string.language_system),
@@ -35,9 +35,9 @@ enum class AppLanguage(val tag: String, @StringRes val labelRes: Int) {
 object LocaleHelper {
 
     /**
-     * Applica la lingua scelta al contesto dell'activity. Con [AppLanguage.SYSTEM] ("Sistema")
-     * non si tocca nulla: così continua a valere la lingua di sistema, incluso
-     * il selettore "Lingua dell'app" delle impostazioni Android.
+     * Applies the chosen language to the activity's context. With
+     * [AppLanguage.SYSTEM] nothing is touched, so the system language keeps
+     * applying — including Android's own per-app language picker.
      */
     fun wrap(context: Context, language: AppLanguage): Context {
         if (language == AppLanguage.SYSTEM) return context

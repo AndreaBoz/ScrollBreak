@@ -9,28 +9,28 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 
 /**
- * Rileva quando, dentro l'app ufficiale di Instagram, l'utente si trova su
- * Reel, Storie o Feed principale (categorie attivabili singolarmente) e
- * reagisce di conseguenza:
- *  - Reel: torna al tab Home di Instagram.
- *  - Storie: chiude il visualizzatore con "indietro".
- *  - Feed: NON viene bloccato subito. Si accumula lo scroll verso il basso
- *    e, superata una soglia, la lista torna in cima a piccoli passi
- *    programmatici, fermandosi appena la lista è in cima per non far
- *    scattare il pull-to-refresh di Instagram.
+ * Detects when the user is on Reels, Stories or the main Feed inside the
+ * official Instagram app — each category can be switched on independently —
+ * and reacts accordingly:
+ *  - Reels: goes back to Instagram's Home tab.
+ *  - Stories: closes the viewer with "back".
+ *  - Feed: not blocked outright. Downward scrolling is tracked and, past a
+ *    threshold, the list is returned to the top in small programmatic steps,
+ *    stopping as soon as it reaches the top so Instagram's pull-to-refresh
+ *    is never triggered.
  *
- * Instagram non espone un'API pubblica per questo, quindi la rilevazione si
- * basa sull'albero di accessibilità della UI, con resource-id confermati da
- * dump reali della UI (vedi i commenti in [BlockerState]).
+ * Instagram exposes no public API for this, so detection relies on the
+ * accessibility tree, using resource ids confirmed against real dumps of the
+ * interface (see the comments in [BlockerState]).
  *
- * NB: il servizio deve dichiarare flagReportViewIds nel suo config XML,
- * altrimenti Android non popola viewIdResourceName e tutta la rilevazione
- * basata sugli id resta silenziosamente inattiva.
+ * NOTE: the service must declare flagReportViewIds in its XML config,
+ * otherwise Android does not populate viewIdResourceName and every
+ * id-based check silently stops working.
  *
- * Instagram cambia frequentemente i resource-id con gli aggiornamenti
- * dell'app: le parole chiave sono perciò configurabili dalla UI (vedi
- * [BlockerState]) e la schermata di debug nell'app mostra gli ultimi match
- * per permettere di aggiustarle senza ricompilare.
+ * Instagram renames its resource ids fairly often across app updates, so the
+ * keywords are configurable from the UI (see [BlockerState]) and the
+ * in-app detection log shows recent matches, making it possible to adjust
+ * them without rebuilding.
  */
 class ScrollBreakAccessibilityService : AccessibilityService() {
 
@@ -76,7 +76,7 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
         BlockerState.ensureLoaded(applicationContext)
         val metrics = resources.displayMetrics
         screenBounds = Rect(0, 0, metrics.widthPixels, metrics.heightPixels)
-        Log.i(TAG, "Servizio connesso")
+        Log.i(TAG, "Service connected")
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -86,8 +86,8 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
         val diagnosis = currentDiagnosis()
         val diagnosing = diagnosis != null
 
-        // Durante la verifica guidata si osserva anche una categoria
-        // disattivata: serve proprio a capire se saprebbe riconoscerla.
+        // During a guided check a switched-off category is watched too: the
+        // whole point is to find out whether it would recognise the screen.
         val reelsEnabled = BlockerState.enabled.value || diagnosis == BlockerState.Category.REELS
         val storiesEnabled = BlockerState.storiesEnabled.value || diagnosis == BlockerState.Category.STORIES
         val feedEnabled = BlockerState.feedEnabled.value || diagnosis == BlockerState.Category.FEED
@@ -102,12 +102,11 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
 
         val now = System.currentTimeMillis()
         if (now - lastBlockAtMs < BLOCK_COOLDOWN_MS) return
-        // Limita la frequenza delle scansioni dell'albero: Instagram emette
-        // eventi di contenuto in continuazione (video, caricamenti,
-        // animazioni) e senza questo freno si farebbe una scansione completa
-        // per ognuno, visto che il cooldown sopra scatta solo quando un
-        // match viene trovato davvero. È la voce di costo principale
-        // dell'app in termini di CPU/batteria.
+        // Rate-limit tree scans. Instagram emits content events constantly
+        // (video playback, loading, animations) and without this brake every
+        // one of them would cost a full scan, because the cooldown above only
+        // kicks in once a match has actually been found. This is the app's
+        // main CPU and battery cost.
         if (now - lastScanAtMs < SCAN_INTERVAL_MS) return
         lastScanAtMs = now
 
@@ -135,21 +134,21 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
             )
             BlockerState.recordBlock(applicationContext, "$label (${match.matchType})", match.matchValue)
 
-            // Durante la verifica non si interviene: l'utente deve poter
-            // restare sulla schermata, altrimenti verrebbe sbalzato via
-            // prima di poter vedere l'esito.
+            // A guided check never acts: the user has to be able to stay on
+            // the screen, otherwise they would be bounced away before seeing
+            // the outcome.
             if (diagnosing) {
                 if (diagnosis == blockerCategory) BlockerState.markDiagnosisMatched()
-                Log.i(TAG, "[VERIFICA] riconosciuto $label (${match.matchValue})")
+                Log.i(TAG, "[CHECK] recognised $label (${match.matchValue})")
                 return
             }
 
             if (BlockerState.dryRun.value) {
-                Log.i(TAG, "[SIMULAZIONE] avrei bloccato $label (${match.matchType}: ${match.matchValue})")
+                Log.i(TAG, "[SIMULATION] would have blocked $label (${match.matchType}: ${match.matchValue})")
                 return
             }
 
-            Log.i(TAG, "$label rilevato (${match.matchType}: ${match.matchValue})")
+            Log.i(TAG, "$label detected (${match.matchType}: ${match.matchValue})")
             when (match.category) {
                 Category.REELS -> goToHomeTab(root)
                 Category.STORIES -> performGlobalAction(GLOBAL_ACTION_BACK)
@@ -164,8 +163,8 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Categoria attualmente sotto verifica guidata, o null. Chiude da sé la
-     * sessione quando il tempo è scaduto.
+     * The category currently under guided check, or null. Closes the session
+     * itself once the time is up.
      */
     private fun currentDiagnosis(): BlockerState.Category? {
         val state = BlockerState.diagnosis.value
@@ -177,7 +176,7 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
         return state.category
     }
 
-    /** Raccoglie gli id di Instagram visibili sullo schermo in questa scansione. */
+    /** Collects the Instagram ids visible on screen during this scan. */
     private fun collectVisibleInstagramIds(
         node: AccessibilityNodeInfo,
         into: MutableSet<String>,
@@ -202,11 +201,10 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Se scansione dopo scansione non si riesce a leggere nemmeno un
-     * identificatore di Instagram, il rilevamento è di fatto cieco: meglio
-     * dirlo all'utente che lasciargli credere che i blocchi siano attivi.
-     * Serve una serie di scansioni consecutive per evitare falsi allarmi su
-     * schermate transitorie (splash, dialog di sistema).
+     * If scan after scan not a single Instagram identifier can be read, the
+     * detection is effectively blind: better to say so than to let the user
+     * believe the blocks are live. Several consecutive scans are required to
+     * avoid false alarms on transient screens (splash, system dialogs).
      */
     private fun updateIdsReadableHealth(matched: Boolean) {
         if (matched || scanSawInstagramId) {
@@ -221,15 +219,16 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Decide se lo scroll del feed è "significativo" e in tal caso riporta
-     * la lista in cima. Vengono considerati solo gli eventi la cui sorgente
-     * è la RecyclerView del feed, altrimenti caroselli e liste annidate
-     * falserebbero il conteggio.
+     * Decides whether feed scrolling counts as "significant" and, if so,
+     * returns the list to the top. Only events whose source is the feed's
+     * RecyclerView are considered — carousels and nested lists would
+     * otherwise skew the count.
      *
-     * Il segnale principale è l'indice del primo elemento visibile
-     * (fromIndex): è immediato e affidabile. L'accumulo dei pixel scorsi
-     * resta come segnale secondario, ma da solo era lento perché il sistema
-     * accorpa gli eventi ravvicinati e i delta scartati non vengono sommati.
+     * The primary signal is the index of the first visible item (fromIndex):
+     * immediate and reliable. Accumulated scrolled pixels remain as a
+     * secondary signal, but on their own they were slow, because the system
+     * coalesces closely spaced events and the discarded deltas are never
+     * added up.
      */
     private fun handleFeedScroll(event: AccessibilityEvent) {
         val source = event.source ?: return
@@ -269,24 +268,24 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
 
         if (currentDiagnosis() != null) {
             if (currentDiagnosis() == BlockerState.Category.FEED) BlockerState.markDiagnosisMatched()
-            Log.i(TAG, "[VERIFICA] riconosciuto scroll del Feed ($reason)")
+            Log.i(TAG, "[CHECK] recognised feed scrolling ($reason)")
             return
         }
 
         if (BlockerState.dryRun.value) {
-            Log.i(TAG, "[SIMULAZIONE] Feed: scroll significativo ($reason), avrei riportato in cima")
+            Log.i(TAG, "[SIMULATION] Feed: significant scrolling ($reason), would have returned to top")
             return
         }
 
-        Log.i(TAG, "Feed: scroll significativo ($reason) -> torno in cima")
+        Log.i(TAG, "Feed: significant scrolling ($reason) -> returning to top")
         if (!jumpFeedToTop()) scrollFeedToTop(0)
     }
 
     /**
-     * Tentativo veloce: chiede alla RecyclerView di saltare direttamente
-     * alla posizione 0. È istantaneo e non passa dalla cima "spingendo",
-     * quindi non innesca il pull-to-refresh. Non tutte le liste supportano
-     * l'azione, da cui il ripiego sullo scroll a passi.
+     * Fast path: ask the RecyclerView to jump straight to position 0. It is
+     * instant and never pushes past the top, so it cannot trigger
+     * pull-to-refresh. Not every list supports the action, hence the
+     * step-by-step fallback.
      */
     private fun jumpFeedToTop(): Boolean {
         val root = rootInActiveWindow ?: return false
@@ -315,12 +314,12 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Riporta la lista del feed in cima un passo alla volta, verificando
-     * ogni volta che l'azione di scroll all'indietro sia ancora disponibile.
-     * Fermarsi appena la lista è in cima è essenziale: continuare a
-     * scorrere all'indietro oltre la cima fa scattare il pull-to-refresh di
-     * Instagram (la lista sta dentro un refreshable_container), che
-     * ricaricherebbe il feed vanificando il blocco.
+     * Returns the feed list to the top one step at a time, checking each time
+     * that the backward scroll action is still available. Stopping the moment
+     * the list reaches the top is essential: scrolling backward past the top
+     * triggers Instagram's pull-to-refresh (the list sits inside a
+     * refreshable_container), which would reload the feed and defeat the
+     * block entirely.
      */
     private fun scrollFeedToTop(step: Int) {
         if (step >= FEED_SCROLL_MAX_STEPS) return
@@ -350,12 +349,12 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Esce dai Reel restando dentro Instagram: clicca il tab "Home" della
-     * barra di navigazione invece di premere "indietro". Premere "indietro"
-     * dalla scheda Reel chiude l'intera app (Instagram non ha un back-stack
-     * tra i tab principali), e siccome Instagram riapre l'ultima scheda
-     * vista, questo causava un loop di chiusure continue. Se il tab Home
-     * non viene trovato, il back resta come ripiego.
+     * Leaves Reels while staying inside Instagram: clicks the "Home" tab in
+     * the navigation bar rather than pressing "back". Pressing back from the
+     * Reels tab closes the whole app — Instagram keeps no back stack between
+     * its main tabs — and since Instagram reopens on the last tab visited,
+     * that produced an endless loop of the app closing itself. If the Home
+     * tab cannot be found, back remains as a fallback.
      */
     private fun goToHomeTab(root: AccessibilityNodeInfo) {
         val homeTab = root.findAccessibilityNodeInfosByViewId(HOME_TAB_RESOURCE_ID).firstOrNull()
@@ -368,9 +367,9 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Ricerca in profondità nell'albero di accessibilità un nodo che
-     * corrisponda a uno degli indicatori configurati per Reel o Storie.
-     * Ritorna il primo match trovato oppure null.
+     * Depth-first search through the accessibility tree for a node matching
+     * one of the configured indicators for Reels or Stories. Returns the
+     * first match found, or null.
      */
     private fun findMatch(
         node: AccessibilityNodeInfo,
@@ -382,11 +381,11 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
 
         val resourceId = node.viewIdResourceName
 
-        // Il nodo deve essere davvero visibile: Instagram tiene la pagina
-        // Reel viva fuori schermo dentro il ViewPager, quindi
-        // clips_viewer_view_pager resta nell'albero anche dopo il ritorno
-        // alla Home. Senza questo controllo il match si ripeteva all'infinito
-        // e ogni volta rimandava alla Home, aggiornandola in continuazione.
+        // The node has to be genuinely visible: Instagram keeps the Reels
+        // page alive off-screen inside its ViewPager, so
+        // clips_viewer_view_pager stays in the tree even after returning to
+        // Home. Without this check the match repeated endlessly, sending the
+        // user Home over and over and refreshing it every time.
         if (!isReallyVisible(node)) {
             return findMatchInChildren(node, reelsEnabled, storiesEnabled, depth)
         }
@@ -404,14 +403,14 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
         }
 
         if (reelsEnabled && (node.isSelected || node.isChecked)) {
-            // Confronto ESATTO su descrizione/testo, non "contiene": i post
-            // del feed che sono Reel condivisi hanno descrizioni tipo
-            // "Reel di tizio", e con un match per sottostringa facevano
-            // scattare il blocco mentre si scorreva la Home.
+            // EXACT comparison on description/text, not "contains": feed
+            // posts that are shared Reels carry descriptions like "Reel by
+            // someone", and a substring match fired the block while simply
+            // scrolling the Home feed.
             val label = (node.contentDescription ?: node.text)?.toString()?.trim()
             if (!label.isNullOrEmpty()) {
                 val hit = BlockerState.textKeywords.value.any { it.equals(label, ignoreCase = true) }
-                if (hit) return Match(Category.REELS, "tab-selezionato", label)
+                if (hit) return Match(Category.REELS, "selected-tab", label)
             }
         }
 
@@ -437,10 +436,10 @@ class ScrollBreakAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Vero solo se il nodo è effettivamente mostrato sullo schermo: oltre a
-     * isVisibleToUser si controlla che i bounds abbiano area e ricadano
-     * nello schermo, perché le pagine fuori schermo di un ViewPager possono
-     * comunque risultare "visibili" pur essendo traslate via.
+     * True only if the node is actually shown on screen. Beyond
+     * isVisibleToUser it checks that the bounds have area and fall within the
+     * display, because a ViewPager's off-screen pages can still report
+     * themselves as "visible" while being translated away.
      */
     private fun isReallyVisible(node: AccessibilityNodeInfo): Boolean {
         if (!node.isVisibleToUser) return false

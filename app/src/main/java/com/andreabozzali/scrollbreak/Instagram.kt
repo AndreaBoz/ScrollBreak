@@ -8,9 +8,9 @@ object Instagram {
     const val PACKAGE = "com.instagram.android"
 
     /**
-     * Versione di Instagram installata, o null se l'app non è installata.
-     * Richiede la dichiarazione <queries> nel manifest (da Android 11 le app
-     * non si vedono a vicenda senza).
+     * The installed Instagram version, or null if the app is not installed.
+     * Requires the <queries> declaration in the manifest — since Android 11
+     * apps cannot see each other without it.
      */
     fun installedVersion(context: Context): String? = try {
         context.packageManager.getPackageInfo(PACKAGE, 0).versionName

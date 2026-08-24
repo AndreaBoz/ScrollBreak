@@ -8,17 +8,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Palette verde-acqua su fondo ardesia.
+ * A teal palette on a slate background.
  *
- * Due criteri hanno guidato la scelta. Primo, stare lontani dai colori di
- * Instagram (magenta, viola, arancio): l'app non è di Meta e non deve
- * sembrarlo. Secondo, il colore primario non deve avvicinarsi al rosso,
- * perché qui il rosso ha un significato preciso — avvisi e stati "da
- * verificare" — e due colori simili con significati opposti si leggono male.
+ * Two criteria drove the choice. First, stay well away from Instagram's
+ * colours (magenta, purple, orange): the app is not Meta's and must not look
+ * like it is. Second, the primary colour must not come near red, because red
+ * carries a specific meaning here — warnings and "needs checking" states —
+ * and two similar colours with opposite meanings read badly.
  *
- * I colori "on*" sono dichiarati esplicitamente invece di lasciarli dedurre
- * a Material: così il testo dentro pulsanti e superfici resta leggibile in
- * entrambi i temi.
+ * The "on*" colours are declared explicitly rather than left for Material to
+ * derive, so text inside buttons and surfaces stays legible in both themes.
  */
 private val TealLight = Color(0xFF4FD1C5)
 private val TealDark = Color(0xFF0F766E)
@@ -36,8 +35,8 @@ private val DarkColors = darkColorScheme(
     onPrimaryContainer = Color(0xFFB2F1E8),
     secondary = Sand,
     onSecondary = TealDeep,
-    // Va dichiarato: è il colore della voce selezionata nel menu laterale.
-    // Lasciandolo dedurre, Material usa il suo viola predefinito.
+    // Must be declared: this is the colour of the selected item in the
+    // navigation drawer. Left to be derived, Material uses its default purple.
     secondaryContainer = Color(0xFF24403C),
     onSecondaryContainer = Color(0xFFCDE9E3),
     background = SlateBackground,

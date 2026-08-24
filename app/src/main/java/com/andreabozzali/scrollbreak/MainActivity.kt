@@ -88,9 +88,9 @@ private const val DEVELOPER_MODE_TAPS = 7
 private enum class Section(val titleRes: Int, val icon: ImageVector, val developerOnly: Boolean = false) {
     BLOCKS(R.string.section_blocks, Icons.Outlined.Block),
     VERIFY(R.string.section_verify, Icons.Outlined.HealthAndSafety),
-    // Modificare a mano gli identificatori può rompere i blocchi senza che
-    // sembri di aver fatto nulla: per l'uso normale c'è la verifica guidata,
-    // che ripara da sola. Resta quindi dietro alla modalità sviluppatore.
+    // Editing identifiers by hand can break the blocks without it looking
+    // like anything happened. Ordinary use has the guided check, which
+    // repairs them on its own, so this stays behind developer mode.
     ADVANCED(R.string.section_advanced, Icons.Outlined.Tune, developerOnly = true),
     LOG(R.string.section_log, Icons.Outlined.History),
 }
@@ -98,9 +98,9 @@ private enum class Section(val titleRes: Int, val icon: ImageVector, val develop
 class MainActivity : ComponentActivity() {
 
     /**
-     * Applica la lingua scelta prima che l'activity crei le sue risorse.
-     * Con la lingua "Sistema" non si tocca nulla, così resta valido anche il
-     * selettore "Lingua dell'app" delle impostazioni Android.
+     * Applies the chosen language before the activity creates its resources.
+     * With the "System" language nothing is touched, so Android's own
+     * per-app language picker keeps working.
      */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(LocaleHelper.wrap(newBase, BlockerState.savedLanguage(newBase)))
@@ -140,8 +140,8 @@ private fun ScrollBreakApp() {
     val developerMode by BlockerState.developerMode.collectAsStateWithLifecycle()
     var section by remember { mutableStateOf(Section.BLOCKS) }
 
-    // Se la modalità sviluppatore viene spenta mentre si è su una sezione
-    // riservata, si torna a una sezione sempre disponibile.
+    // If developer mode is switched off while a restricted section is open,
+    // fall back to one that is always available.
     LaunchedEffect(developerMode) {
         if (!developerMode && section.developerOnly) section = Section.BLOCKS
     }
@@ -207,10 +207,10 @@ private fun ScrollBreakApp() {
 }
 
 /**
- * L'intestazione nasconde l'accesso alla modalità sviluppatore: sette tocchi,
- * come nelle impostazioni di Android. Non è una barriera di sicurezza, serve
- * solo a togliere dalla vista quotidiana uno strumento che, lasciato lì,
- * verrebbe usato per disattivare i blocchi "solo un attimo".
+ * The header hides the way into developer mode: seven taps, as in Android's
+ * own settings. It is not a security barrier — it simply keeps a tool out of
+ * everyday sight that, left in plain view, would be used to turn the blocks
+ * off "just for a second".
  */
 @Composable
 private fun DrawerHeader() {
@@ -284,8 +284,8 @@ private fun LanguageDrawerItem() {
                                         showDialog = false
                                         if (option != language) {
                                             BlockerState.setLanguage(context, option)
-                                            // Le stringhe si rileggono alla
-                                            // creazione dell'activity.
+                                            // Strings are re-read when the
+                                            // activity is created.
                                             (context as? Activity)?.recreate()
                                         }
                                     },
@@ -310,16 +310,16 @@ private fun LanguageDrawerItem() {
     }
 }
 
-/** Etichetta leggibile di una durata: sotto il minuto in secondi, sopra in minuti. */
+/** Readable label for a duration: seconds below a minute, minutes above. */
 @Composable
 private fun durationLabel(seconds: Int): String =
     if (seconds < 60) stringResource(R.string.duration_seconds, seconds)
     else stringResource(R.string.duration_minutes, seconds / 60)
 
 /**
- * Scelta della durata del countdown di sblocco. Il valore in vigore e quello
- * eventualmente programmato sono mostrati entrambi, così è sempre chiaro
- * cosa vale adesso e cosa varrà.
+ * Picker for the unlock countdown duration. Both the value in force and any
+ * scheduled one are shown, so it is always clear what applies now and what
+ * will apply later.
  */
 @Composable
 private fun UnlockDelayDrawerItem() {
@@ -329,8 +329,8 @@ private fun UnlockDelayDrawerItem() {
     var showDialog by remember { mutableStateOf(false) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
-    // Mentre un accorciamento è in attesa, si aggiorna il conto alla rovescia
-    // e lo si fa maturare appena scade, senza dover riaprire l'app.
+    // While a shortening is pending, keep the countdown fresh and let it
+    // mature as soon as it is due, without needing to reopen the app.
     LaunchedEffect(pending) {
         while (pending != null) {
             delay(15_000)
@@ -341,7 +341,7 @@ private fun UnlockDelayDrawerItem() {
 
     val currentLabel = durationLabel(current)
     val pendingLabel = pending?.let { durationLabel(it.seconds) }
-    // Formato orario del dispositivo, così rispetta la preferenza 12/24 ore.
+    // The device's own time format, so it respects the 12/24-hour setting.
     val timeFormat = remember(context) { android.text.format.DateFormat.getTimeFormat(context) }
     val effectiveAt = pending?.let { timeFormat.format(java.util.Date(it.effectiveAtMs)) }
 
@@ -443,8 +443,8 @@ private fun ColumnScope.BlocksSection() {
     var serviceEnabled by remember { mutableStateOf(isAccessibilityServiceEnabled(context)) }
     var instagramVersion by remember { mutableStateOf(Instagram.installedVersion(context)) }
 
-    // Permesso e versione di Instagram possono cambiare fuori dall'app: si
-    // rileggono a ogni ritorno in primo piano.
+    // The permission and Instagram's version can change outside the app, so
+    // both are re-read every time it returns to the foreground.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -553,11 +553,11 @@ private fun ColumnScope.BlocksSection() {
 }
 
 /**
- * Verifica guidata: l'utente sceglie un blocco, va su Instagram e apre la
- * schermata corrispondente. Nel frattempo il servizio osserva SENZA
- * intervenire e annota cosa vede. Se riconosce la schermata, il blocco è
- * confermato; altrimenti propone gli identificatori candidati, così si può
- * riparare l'app dal telefono, senza computer e senza aggiornamenti.
+ * The guided check: the user picks a block, goes to Instagram and opens the
+ * matching screen. Meanwhile the service watches WITHOUT acting and notes
+ * what it sees. If it recognises the screen the block is confirmed;
+ * otherwise it offers the candidate identifiers, so the app can be repaired
+ * from the phone — no computer, no new build.
  */
 @Composable
 private fun ColumnScope.VerifySection() {
@@ -860,11 +860,10 @@ private enum class BlockStatus(val labelRes: Int) {
 }
 
 /**
- * Un blocco è considerato "funzionante" solo se ha prodotto un rilevamento
- * reale sulla versione di Instagram attualmente installata. Dopo un
- * aggiornamento di Instagram torna "da verificare": gli identificatori
- * interni potrebbero essere cambiati, e non abbiamo modo di saperlo finché
- * non lo vediamo funzionare di nuovo.
+ * A block counts as "working" only once it has produced a real detection on
+ * the currently installed version of Instagram. After an Instagram update it
+ * reverts to "needs checking": the internal identifiers may have changed, and
+ * there is no way to know until it is seen working again.
  */
 private fun blockStatus(enabled: Boolean, verifiedVersion: String?, currentVersion: String?): BlockStatus = when {
     !enabled -> BlockStatus.OFF
@@ -873,10 +872,9 @@ private fun blockStatus(enabled: Boolean, verifiedVersion: String?, currentVersi
 }
 
 /**
- * Avviso onesto sullo stato di salute del rilevamento. Dice esplicitamente
- * quando l'app non può garantire che i blocchi stiano funzionando, invece di
- * lasciar credere che vada tutto bene solo perché gli interruttori sono
- * accesi.
+ * An honest banner about the health of detection. It says plainly when the
+ * app cannot guarantee the blocks are working, rather than letting the user
+ * assume all is well just because the switches are on.
  */
 @Composable
 private fun ColumnScope.HealthBanner(
@@ -885,7 +883,8 @@ private fun ColumnScope.HealthBanner(
     instagramVersion: String?,
     unverified: List<BlockerState.Category>,
 ) {
-    // map è inline (ammette chiamate @Composable), joinToString con transform no.
+    // map is inline (so @Composable calls are allowed); joinToString with a
+    // transform is not.
     val unverifiedLabels = unverified.map { stringResource(it.labelRes) }.joinToString(", ")
     val (title, body) = when {
         instagramVersion == null ->
@@ -909,10 +908,11 @@ private fun ColumnScope.HealthBanner(
 }
 
 /**
- * Interruttore con "attrito" per lo sblocco: attivare il blocco è immediato,
- * ma disattivarlo richiede di aspettare un countdown e poi confermare in un
- * dialog. Serve a evitare di disattivare il blocco d'impulso nel momento di
- * tentazione, quando sarebbe troppo facile spegnerlo e riaprire i Reel.
+ * A switch with "friction" on the way out: turning a block on is immediate,
+ * turning it off means waiting out a countdown and then confirming in a
+ * dialog. The point is to prevent switching a block off on impulse in the
+ * moment of temptation, when it would be far too easy to kill it and reopen
+ * Reels.
  */
 @Composable
 private fun GuardedBlockToggle(
@@ -980,8 +980,8 @@ private fun GuardedBlockToggle(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        // Sopra il minuto si passa a m:ss: "Sblocco tra 300s"
-                        // sarebbe illeggibile con i timer più lunghi.
+                        // Above a minute, switch to m:ss — "Unlocking in
+                        // 300s" would be unreadable for the longer timers.
                         if (secondsLeft >= 60) {
                             stringResource(R.string.unlock_countdown_long, secondsLeft / 60, secondsLeft % 60)
                         } else {

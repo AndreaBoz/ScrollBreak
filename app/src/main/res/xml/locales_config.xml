@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Lingue supportate, per il selettore "Lingua dell'app" di Android 13+.
-  Aggiungendo una lingua va aggiunta anche qui: vedi AppLanguage.kt.
+  Supported languages, for the per-app language picker on Android 13+.
+  When adding a language, add it here too: see AppLanguage.kt.
 -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />

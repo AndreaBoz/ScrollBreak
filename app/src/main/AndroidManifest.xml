@@ -2,10 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!--
-      Serve solo per leggere il numero di versione di Instagram: da Android 11
-      un'app non vede le altre app installate se non le dichiara qui. È usato
-      per accorgersi che Instagram è stato aggiornato e che i blocchi vanno
-      quindi riverificati. Non dà alcun accesso ai dati di Instagram.
+      Only needed to read Instagram's version number: since Android 11 an app
+      cannot see other installed apps unless it declares them here. It is used
+      to notice that Instagram has been updated and that the blocks therefore
+      need rechecking. It grants no access to Instagram's data.
     -->
     <queries>
         <package android:name="com.instagram.android" />

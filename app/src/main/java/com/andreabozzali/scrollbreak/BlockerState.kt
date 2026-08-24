@@ -10,11 +10,11 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Stato condiviso in-process tra il servizio di accessibilità e la UI.
- * Il servizio di accessibilità gira nello stesso processo dell'app (nessun
- * android:process dichiarato), quindi un singleton in memoria è sufficiente;
- * i contatori e le preferenze vengono comunque persistiti per sopravvivere
- * al riavvio del processo.
+ * State shared in-process between the accessibility service and the UI.
+ * The accessibility service runs in the same process as the app (no
+ * android:process is declared), so an in-memory singleton is enough;
+ * counters and preferences are still persisted so they survive the process
+ * being restarted.
  */
 object BlockerState {
 
@@ -44,29 +44,28 @@ object BlockerState {
     private const val KEY_PENDING_UNLOCK_DELAY_AT = "pending_unlock_delay_at"
     private const val KEY_IDS_READABLE = "ids_readable"
 
-    // Corrispondenza incondizionata: id di viste che esistono nell'albero
-    // SOLO quando i Reel sono realmente visualizzati (player/contenuto).
-    // NB: "reel_viewer*" NON va qui: sono gli id usati dal visualizzatore
-    // delle STORIE (Instagram condivide il nome "reel" tra le due feature),
-    // per questo sono nella categoria Storie qui sotto.
+    // Unconditional match: ids of views that exist in the tree ONLY while
+    // Reels are actually on screen (the player and its content).
+    // NOTE: "reel_viewer*" does NOT belong here — those are the ids used by
+    // the STORIES viewer (Instagram shares the word "reel" between the two
+    // features), which is why they live in the Stories category below.
     val DEFAULT_RESOURCE_KEYWORDS = listOf(
         "clips_viewer",
         "clips_swipe_refresh_container",
         "clips_progress_bar",
     )
 
-    // Etichette del tab della barra di navigazione, confrontate in modo
-    // ESATTO (non "contiene") con la descrizione del nodo selezionato.
-    // Il confronto per sottostringa qui era sbagliato: i Reel condivisi nel
-    // feed hanno descrizioni tipo "Reel di tizio" e facevano scattare il
-    // blocco mentre si scorreva la Home.
+    // Navigation-bar tab labels, compared EXACTLY (not "contains") against
+    // the description of the selected node. A substring comparison was wrong
+    // here: Reels shared into the feed carry descriptions like "Reel by
+    // someone" and fired the block while merely scrolling Home.
     val DEFAULT_TEXT_KEYWORDS = listOf(
         "reel",
         "reels",
     )
 
-    // Id del visualizzatore Storie a schermo intero (confermati da un dump
-    // reale della UI: reel_viewer_root, reel_viewer_content_layout, ecc.).
+    // Ids of the full-screen Stories viewer (confirmed against a real dump
+    // of the interface: reel_viewer_root, reel_viewer_content_layout, etc.).
     val DEFAULT_STORIES_RESOURCE_KEYWORDS = listOf(
         "reel_viewer_root",
         "reel_viewer_content_layout",
@@ -74,9 +73,9 @@ object BlockerState {
         "reel_viewer_progress_bar",
     )
 
-    // Resource-id della RecyclerView che contiene il feed principale
-    // (confermato da un dump reale della UI). Il blocco del feed si basa
-    // sugli eventi di scroll di questa lista, non sui singoli post.
+    // Resource id of the RecyclerView holding the main feed (confirmed
+    // against a real dump of the interface). The feed block keys off this
+    // list's scroll events, not off the individual posts.
     const val DEFAULT_FEED_LIST_RESOURCE_ID = "android:id/list"
 
     private const val MAX_LOG_ENTRIES = 30
@@ -118,10 +117,9 @@ object BlockerState {
     val language: StateFlow<AppLanguage> = _language.asStateFlow()
 
     /**
-     * La modalità simulazione è uno strumento diagnostico: lasciata a portata
-     * di mano si presta a essere accesa "per un attimo", disattivando di fatto
-     * tutti i blocchi senza che sembri di averlo fatto. Sta quindi dietro alla
-     * modalità sviluppatore.
+     * Simulation mode is a diagnostic tool. Left within easy reach it invites
+     * being switched on "just for a moment", which effectively disables every
+     * block without feeling like it. It therefore sits behind developer mode.
      */
     private val _developerMode = MutableStateFlow(false)
     val developerMode: StateFlow<Boolean> = _developerMode.asStateFlow()
@@ -129,29 +127,29 @@ object BlockerState {
     const val DEFAULT_UNLOCK_DELAY_SECONDS = 30
     val UNLOCK_DELAY_OPTIONS = listOf(5, 10, 30, 60, 120, 300)
 
-    /** Quanto si aspetta prima che un accorciamento del timer diventi reale. */
+    /** How long to wait before a shortening of the timer actually takes effect. */
     private const val WEAKENING_GRACE_MS = 30 * 60 * 1000L
 
     data class PendingUnlockDelay(val seconds: Int, val effectiveAtMs: Long)
 
-    /** Durata del countdown di sblocco attualmente in vigore. */
+    /** The unlock countdown duration currently in force. */
     private val _unlockDelaySeconds = MutableStateFlow(DEFAULT_UNLOCK_DELAY_SECONDS)
     val unlockDelaySeconds: StateFlow<Int> = _unlockDelaySeconds.asStateFlow()
 
     /**
-     * Accorciamento programmato ma non ancora in vigore.
+     * A shortening that is scheduled but not yet in force.
      *
-     * Allungare il timer vale subito: è una scelta che rafforza il blocco.
-     * Accorciarlo aspetta mezz'ora, perché è proprio nel momento di
-     * tentazione che verrebbe fatto — e a quel punto il timer non
-     * proteggerebbe più da nulla.
+     * Lengthening the timer applies immediately: it only strengthens the
+     * block. Shortening waits half an hour, because it is precisely in the
+     * moment of temptation that it would be done — and at that point the
+     * timer would no longer protect against anything.
      */
     private val _pendingUnlockDelay = MutableStateFlow<PendingUnlockDelay?>(null)
     val pendingUnlockDelay: StateFlow<PendingUnlockDelay?> = _pendingUnlockDelay.asStateFlow()
 
     /**
-     * Categoria di blocco, usata per tenere traccia di quali blocchi sono
-     * stati confermati funzionanti su quale versione di Instagram.
+     * A block category, used to track which blocks have been confirmed
+     * working against which version of Instagram.
      */
     enum class Category(@StringRes val labelRes: Int) {
         REELS(R.string.category_reels),
@@ -160,24 +158,24 @@ object BlockerState {
     }
 
     /**
-     * Per ogni categoria, l'ultima versione di Instagram su cui quel blocco
-     * ha effettivamente funzionato (cioè ha prodotto un rilevamento reale).
-     * Se Instagram viene aggiornato, il valore non corrisponde più alla
-     * versione installata e il blocco va considerato "da riverificare":
-     * è il modo onesto per accorgersi che gli identificatori interni
-     * potrebbero essere cambiati, senza far finta che vada tutto bene.
+     * For each category, the last Instagram version on which that block
+     * actually worked — meaning it produced a real detection. Once Instagram
+     * is updated the stored value no longer matches the installed version and
+     * the block must be treated as "needs checking". It is the honest way to
+     * notice that the internal identifiers may have changed, instead of
+     * pretending everything is fine.
      */
     private val _verifiedVersions = MutableStateFlow<Map<Category, String>>(emptyMap())
     val verifiedVersions: StateFlow<Map<Category, String>> = _verifiedVersions.asStateFlow()
 
     /**
-     * Stato della verifica guidata. Volatile per scelta: è una sessione
-     * diagnostica, non una preferenza.
+     * State of the guided check. Deliberately volatile: it is a diagnostic
+     * session, not a preference.
      *
-     * [idCounts] conta in quante scansioni è comparso ogni identificatore:
-     * serve a distinguere gli elementi propri della schermata cercata da
-     * quelli sempre presenti (barra di navigazione, intestazioni), che sono
-     * inutili come riconoscitori.
+     * [idCounts] records how many scans each identifier appeared in. That is
+     * what separates the elements belonging to the screen being looked for
+     * from the ones present everywhere (navigation bar, headers), which are
+     * useless as recognisers.
      */
     data class DiagnosisState(
         val category: Category? = null,
@@ -189,10 +187,10 @@ object BlockerState {
         val finished: Boolean = false,
     ) {
         /**
-         * Identificatori plausibili per la schermata cercata: si scartano
-         * quelli presenti in quasi tutte le scansioni (la "cornice" comune a
-         * ogni schermata) e si mettono in cima quelli il cui nome richiama la
-         * categoria.
+         * Plausible identifiers for the screen being looked for: the ones
+         * present in nearly every scan are discarded (the chrome common to
+         * all screens) and those whose name evokes the category are ranked
+         * first.
          */
         fun candidates(): List<String> {
             if (snapshots == 0 || category == null) return emptyList()
@@ -250,9 +248,9 @@ object BlockerState {
     }
 
     /**
-     * Falso se il servizio, pur girando su Instagram, non riesce a leggere
-     * nessun identificatore: significa che il rilevamento è cieco (permesso
-     * revocato, o Instagram ha smesso di esporli).
+     * False if the service, while running on Instagram, cannot read a single
+     * identifier: detection is blind (permission revoked, or Instagram has
+     * stopped exposing them).
      */
     private val _idsReadable = MutableStateFlow(true)
     val idsReadable: StateFlow<Boolean> = _idsReadable.asStateFlow()
@@ -307,8 +305,8 @@ object BlockerState {
     }
 
     /**
-     * Registra che [category] ha funzionato sulla versione di Instagram
-     * attualmente installata.
+     * Records that [category] worked against the currently installed version
+     * of Instagram.
      */
     fun markVerified(context: Context, category: Category, instagramVersion: String?) {
         if (instagramVersion.isNullOrBlank()) return
@@ -321,9 +319,9 @@ object BlockerState {
     }
 
     /**
-     * Aggiunge identificatori ai riconoscitori di una categoria, senza
-     * rimuovere quelli esistenti: se Instagram ne rinomina uno, gli altri
-     * possono comunque restare validi su altre versioni o altri dispositivi.
+     * Adds identifiers to a category's recognisers without removing the
+     * existing ones: if Instagram renames one, the others may still hold on
+     * other versions or other devices.
      */
     fun addRecognizers(context: Context, category: Category, ids: List<String>) {
         ensureLoaded(context)
@@ -332,7 +330,7 @@ object BlockerState {
         when (category) {
             Category.REELS -> setResourceKeywords(context, (resourceKeywords.value + cleaned).distinct())
             Category.STORIES -> setStoriesResourceKeywords(context, (storiesResourceKeywords.value + cleaned).distinct())
-            // Il Feed non usa una lista ma un singolo id: la lista scorrevole.
+            // The Feed uses a single id rather than a list: the scrollable list.
             Category.FEED -> setFeedListResourceId(context, cleaned.first())
         }
     }
@@ -363,8 +361,8 @@ object BlockerState {
     }
 
     /**
-     * Legge la lingua salvata senza passare da [ensureLoaded]: serve in
-     * attachBaseContext, prima che il resto dell'app sia inizializzato.
+     * Reads the saved language without going through [ensureLoaded]: needed
+     * in attachBaseContext, before the rest of the app is initialised.
      */
     fun savedLanguage(context: Context): AppLanguage = AppLanguage.fromTag(
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_LANGUAGE, null),
@@ -377,8 +375,8 @@ object BlockerState {
     }
 
     /**
-     * Applica un accorciamento programmato se il tempo di attesa è scaduto.
-     * Va chiamata prima di leggere la durata effettiva.
+     * Applies a scheduled shortening once its waiting time has elapsed.
+     * Must be called before reading the effective duration.
      */
     fun promotePendingUnlockDelay(context: Context) {
         val pending = _pendingUnlockDelay.value ?: return
@@ -399,8 +397,9 @@ object BlockerState {
     }
 
     /**
-     * Imposta la durata del countdown di sblocco. Un valore uguale o
-     * maggiore entra in vigore subito; uno minore viene solo programmato.
+     * Sets the unlock countdown duration. A value equal to or greater than
+     * the current one takes effect immediately; a smaller one is only
+     * scheduled.
      */
     fun setUnlockDelay(context: Context, seconds: Int) {
         ensureLoaded(context)
@@ -413,8 +412,8 @@ object BlockerState {
                 .remove(KEY_PENDING_UNLOCK_DELAY)
                 .remove(KEY_PENDING_UNLOCK_DELAY_AT)
         } else {
-            // Ogni nuovo accorciamento fa ripartire l'attesa da capo,
-            // altrimenti basterebbe accorciare a tappe per aggirarla.
+            // Every new shortening restarts the wait from scratch —
+            // otherwise stepping down gradually would sidestep it.
             val effectiveAt = System.currentTimeMillis() + WEAKENING_GRACE_MS
             _pendingUnlockDelay.value = PendingUnlockDelay(seconds, effectiveAt)
             editor.putInt(KEY_PENDING_UNLOCK_DELAY, seconds)
@@ -427,9 +426,9 @@ object BlockerState {
         ensureLoaded(context)
         _developerMode.value = value
         prefs(context).edit().putBoolean(KEY_DEVELOPER_MODE, value).apply()
-        // Uscendo dalla modalità sviluppatore la simulazione va spenta:
-        // altrimenti resterebbe attiva ma senza interruttore visibile, e i
-        // blocchi sembrerebbero attivi pur non facendo nulla.
+        // Leaving developer mode must switch simulation off: otherwise it
+        // would stay on with no visible toggle, and the blocks would look
+        // active while doing nothing.
         if (!value) setDryRun(context, false)
     }
 
