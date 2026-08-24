@@ -72,7 +72,19 @@ For a signed release build, copy `keystore.properties.example` to `keystore.prop
 
 Instagram offers no API for this, so detection leans on the accessibility tree and on the app's internal identifiers. These were derived from real inspections of the interface and can change between versions — which is precisely why the guided check and the "Working" / "Needs checking" states exist.
 
-Tested on Android 16. Requires Android 9 or newer.
+**Developed and tested on:** Nothing Phone (3a), Android 16, Instagram 443.0.0.48.82.
+
+**Requires** Android 9 or newer. The scroll detection uses an API added in Android 9, which sets the floor.
+
+### Will it work on your phone?
+
+Most likely, yes. The identifiers the app looks for come from Instagram's own APK, not from the phone, so a given Instagram version looks the same on every device. What actually varies is elsewhere:
+
+- **Your Instagram version.** This matters more than your phone. A newer Instagram may have renamed things; that is what the guided check is for.
+- **Manufacturer behaviour.** Some vendors — Xiaomi, Samsung and Huawei are the usual suspects — disable accessibility services after a reboot or an app update, or need the app exempted from battery optimisation. Nothing OS is close to stock Android, so this project has only been exercised on the easy case.
+- **Instagram's own experiments.** Instagram varies its interface by account and region, so two people on the same version may not see identical screens.
+
+If a block does not fire on your device, run **Check blocks**: it will tell you whether the screen is recognised and offer the identifiers it saw, so you can fix it without touching the code.
 
 ## How this was built
 
